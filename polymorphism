@@ -1,0 +1,70 @@
+# This program demonstrates polymorphism using different vehicle classes with a shared method name.
+# Each class defines the 'move' method differently, but they are all called in the same way.
+
+# --- Parent Class ---
+class Vehicle:
+    """
+    A base class for vehicles to demonstrate a shared concept.
+    """
+    def __init__(self, name):
+        """Initializes a new Vehicle object with a name."""
+        self.name = name
+
+    def move(self):
+        """
+        A placeholder method for movement.
+        Subclasses will override this method.
+        """
+        raise NotImplementedError("Subclass must implement abstract method 'move'")
+
+# --- Subclasses with different implementations of move() ---
+class Car(Vehicle):
+    """
+    Represents a car that moves by driving.
+    """
+    def move(self):
+        """
+        Defines the car's movement.
+        """
+        print(f"{self.name} is driving. 🚗")
+
+class Plane(Vehicle):
+    """
+    Represents a plane that moves by flying.
+    """
+    def move(self):
+        """
+        Defines the plane's movement.
+        """
+        print(f"{self.name} is flying. ✈️")
+
+class Boat(Vehicle):
+    """
+    Represents a boat that moves by sailing.
+    """
+    def move(self):
+        """
+        Defines the boat's movement.
+        """
+        print(f"{self.name} is sailing. ⛵")
+
+
+# --- The main program logic ---
+
+# Create a list of objects from the different vehicle classes.
+# This list holds objects of various types (Car, Plane, Boat).
+movers = [
+    Car("Ford Focus"),
+    Plane("Boeing 747"),
+    Boat("Sailboat"),
+]
+
+print("Calling the 'move' method on each object in the list:")
+print("-----------------------------------------------------")
+
+# Iterate through the list and call the same 'move' method on each object.
+# The program automatically knows which version of 'move' to use based on the object's type.
+for item in movers:
+    item.move()
+
+print("-----------------------------------------------------")
